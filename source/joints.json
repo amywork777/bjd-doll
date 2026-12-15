@@ -1,0 +1,156 @@
+[
+  {
+    "name": "left_shoulder",
+    "ball": "left_upper_arm",
+    "socket": "chest",
+    "c": [
+      -23.0,
+      11.5,
+      231.0
+    ],
+    "r": 5.5
+  },
+  {
+    "name": "left_elbow",
+    "ball": "left_forearm",
+    "socket": "left_upper_arm",
+    "c": [
+      -33.1,
+      8.35,
+      183
+    ],
+    "r": 3.3
+  },
+  {
+    "name": "left_wrist",
+    "ball": "left_hand",
+    "socket": "left_forearm",
+    "c": [
+      -40.4,
+      4.7,
+      165
+    ],
+    "r": 2.9
+  },
+  {
+    "name": "right_shoulder",
+    "ball": "right_upper_arm",
+    "socket": "chest",
+    "c": [
+      19.0,
+      11.5,
+      231.0
+    ],
+    "r": 5.5
+  },
+  {
+    "name": "right_elbow",
+    "ball": "right_forearm",
+    "socket": "right_upper_arm",
+    "c": [
+      29.1,
+      8.35,
+      183
+    ],
+    "r": 3.3
+  },
+  {
+    "name": "right_wrist",
+    "ball": "right_hand",
+    "socket": "right_forearm",
+    "c": [
+      36.4,
+      4.7,
+      165
+    ],
+    "r": 2.9
+  },
+  {
+    "name": "left_hip",
+    "ball": "left_thigh",
+    "socket": "pelvis",
+    "c": [
+      -17,
+      6.0,
+      160
+    ],
+    "r": 7.5
+  },
+  {
+    "name": "left_knee",
+    "ball": "left_shin",
+    "socket": "left_thigh",
+    "c": [
+      -20,
+      7.0,
+      107
+    ],
+    "r": 4.6
+  },
+  {
+    "name": "left_ankle",
+    "ball": "left_foot",
+    "socket": "left_shin",
+    "c": [
+      -22,
+      5.4,
+      30
+    ],
+    "r": 4.2
+  },
+  {
+    "name": "right_hip",
+    "ball": "right_thigh",
+    "socket": "pelvis",
+    "c": [
+      13,
+      6.0,
+      160
+    ],
+    "r": 7.5
+  },
+  {
+    "name": "right_knee",
+    "ball": "right_shin",
+    "socket": "right_thigh",
+    "c": [
+      16,
+      7.0,
+      107
+    ],
+    "r": 4.6
+  },
+  {
+    "name": "right_ankle",
+    "ball": "right_foot",
+    "socket": "right_shin",
+    "c": [
+      18,
+      5.4,
+      30
+    ],
+    "r": 4.2
+  },
+  {
+    "name": "waist",
+    "ball": "pelvis",
+    "socket": "chest",
+    "c": [
+      -2,
+      5.5,
+      204
+    ],
+    "r": 6.5
+  },
+  {
+    "name": "neck",
+    "ball": "chest",
+    "socket": "head",
+    "c": [
+      -2,
+      9,
+      250
+    ],
+    "r": 4.3
+  }
+]
