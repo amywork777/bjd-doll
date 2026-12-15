@@ -1,0 +1,13 @@
+embreex==4.4.0.post1
+imageio==2.38.2
+lazy-loader==0.6
+manifold3d==4.0.0
+networkx==3.7
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+rtree==1.4.1
+scikit-image==0.26.0
+scipy==1.18.1
+tifffile==2026.12.12
+trimesh==5.2.5
