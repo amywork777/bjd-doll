@@ -1,8 +1,14 @@
 from build import *
 def ellipse(p,r):return M.sphere(1,96).scale(r).translate(p)
 def face(h):
-    front,back=h.split_by_plane([0,-1,0],2)
-    m=mesh(h.refine(6))
+    base=mesh(h)
+    x,y,z=base.vertices.T
+    # Fair the faceted ends of the brow ridges before cutting lid creases.
+    weight=np.clip((-y-1)/3,0,1)*np.exp(-((abs(x+2)-12)/5.8)**4-((z-273)/3.1)**4)
+    op=tm.smoothing.laplacian_calculation(base)
+    for _ in range(14):
+        base.vertices+=.48*weight[:,None]*(op@base.vertices-base.vertices)
+    m=mesh(solid(base).refine(6))
     x,y,z=m.vertices.T
     u=abs(x+2)
     def g(t,w):return np.exp(-(t/w)**2)
@@ -30,8 +36,8 @@ def face(h):
 def head():
     c=A([-2,9,250])
     h=face(source('head'))
-    h=clip(h+ball(c,6.58),c+[0,0,.15],[0,0,1])-ball(c,4.61)
-    h=h+rod([-2,9,287],[-2,9,299.74],2.05)
+    h=clip(h+ball(c,6.58)+loft([[250,-2,9,6.55,6.55],[252,-2,8.86,6.19,6.19],[255,-2,8.57,4.94,4.94],[258,-2,8.12,4.12,4.12],[260,-2,8,4,4]]),c+[0,0,.15],[0,0,1])-ball(c,4.61)
+    h=h+rod([-2,9,287],[-2,9,299.71],2.05)+ball([-2,9,280.06],20,128).trim_by_plane([0,0,1],299.56)
     h=h-bore([c,[-2,9,277]])
     p=A([-2,7,285])
     cap=clip(h,p+[0,0,.17],[0,0,1])
@@ -59,12 +65,12 @@ def torso():
         pelvis=pelvis+clip(ball(hip,9.92),hip,[0,0,1])
         pelvis=pelvis-ball(hip,7.81)-bore([hip,[-2,6.7,170]])
     chest=clip(chest,w+[0,0,.15],[0,0,1])-ball(w,6.81)-bore([w,junction,n,n+[0,0,6]])
-    pelvis=clip(pelvis,[0,0,160.15],[0,0,1])-bore([[-2,6.7,170],[-2,7,180],w,w+[0,0,10]])
+    pelvis=clip(pelvis,[0,0,160.15],[0,0,1])-bore([[-2,6.7,170],[-2,7,180],w,junction])
     save('chest',chest)
     save('pelvis',pelvis)
     for sign,side in [(-1,'left'),(1,'right')]:
         a=A([-2+sign*20,5.4,30])
-        foot=source(side+'_foot')-bore([a+[0,0,6],a,[-2+20*sign,4,17]])
+        foot=source(side+'_foot')-bore([[-2+19*sign,4,45],a,[-2+20*sign,4,17]])
         save(side+'_foot',foot)
 if __name__=='__main__':
     torso()

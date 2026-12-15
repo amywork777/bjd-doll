@@ -50,7 +50,7 @@ def save(k,s):
     path=out/(k+'.stl')
     m.export(path)
     m=tm.load_mesh(path)
-    print(k,len(m.faces),m.is_volume,m.body_count,m.euler_number,round(m.volume(),1) if callable(m.volume) else round(m.volume,1),flush=True)
+    print(k,len(m.faces),m.is_volume,m.body_count,m.euler_number,round(m.volume,1),flush=True)
     if k in ('right_hand','right_forearm','right_thigh','right_shin','right_knee'):
         (test/path.name).write_bytes(path.read_bytes())
 def hand():
@@ -82,19 +82,28 @@ def hand():
     m.fix_normals()
     pin=c+[3.6,-1.55,-4.45];y=A([0,1,0])
     h=clip(solid(m)+bore([c,pin],3.18),c-[0,0,.38],[0,0,-1])+ball(c,2.9)
-    return h-bore([c+[0,0,5],c,pin])-rod(pin-9*y,pin+9*y,.77)
+    return h-bore([c+[-2.83,1.33,5],c,pin])-rod(pin-9*y,pin+9*y,.77)
 def link(a,b,r,sign):
     # Swept mouths face the flexion side. Each pivot contributes 60 degrees.
-    t=rod(a,b,3.22)+ball(a,r)+ball(b,r)
+    # Full cheeks on the visible side, flattened tendon side for flexion.
+    mid=(a+b)*.5
+    base=rod(a,b,r)
+    base=clip(base,mid+[0,sign*3.27,0],[0,-sign,0])
+    pad=M.sphere(1,64).scale([r+.75,r+.5,(a[2]-b[2])*.47]).translate(mid+[0,-sign*.85,0])
+    t=base+clip(pad,mid+[0,sign*3.27,0],[0,-sign,0])+ball(a,r)+ball(b,r)
     cutters=[bore([a,b])]
     for c,d in [(a,1),(b,-1)]:
-        for u in np.deg2rad(np.arange(0,65,5)):
-            cutters.append(rod(c,c+(r+2)*A([0,sign*np.sin(u),d*np.cos(u)]),1.61))
+        end=([12,5,140] if d==1 else [16,8,77]) if sign==1 else ([23.4,11.4,209] if d==1 else [33,6.3,171])
+        v=end-c
+        v=v/np.linalg.norm(v)
+        for u in np.deg2rad(np.arange(0,64,4))*sign*d:
+            direction=tm.transformations.rotation_matrix(-u,[1,0,0])[:3,:3]@v
+            cutters.append(rod(c,c+(r+2)*direction,1.61))
     return t-union(cutters)
 def cup(s,c,r,d,sign):
     s=s+ball(c,r+2.13)
     s=clip(s,c+[0,0,d*.12],[0,0,d])
-    s=clip(s,c,[0,-sign*(.72 if r<5 else .45),d])
+    s=clip(s,c,[0,-sign*(.72 if r<5 else .67),d])
     return s-ball(c,r+.31)
 def limbs():
     w=A([36.4,4.7,165])
@@ -111,10 +120,10 @@ def limbs():
     sh=clip(sh,ank+[0,0,.15],[0,0,1])-ball(ank,4.51)
     sh=cup(sh,l,5.1,-1,1)-bore([ank,[17,4,45],[16,8,77],l])
     c=A([19,11.5,231])
-    arm=loft([[188,29.1,8.35,5.9,5.9],[193,28,9,5.55,5.48],[201,24,10.7,4.53,4.65],[209,21.3,11.4,4.7,5],[217,21.8,11.6,5.27,5.35],[222,23.4,11.5,5.1,5.6],[227,23,11.5,4.8,5.6],[231,22.2,11.5,5.1,5.9],[235,21,11.5,4.8,4.9],[238,19,11.5,3,2.1],[238.5,19,11.5,1,.5]])
+    arm=loft([[188,29.1,8.35,5.9,5.9],[193,28.1,9,5.55,5.48],[201,25.4,10.7,4.8,4.85],[209,23.4,11.4,4.86,5],[217,22.8,11.6,5.27,5.35],[222,23.4,11.5,5.1,5.6],[227,23,11.5,4.8,5.6],[231,22.2,11.5,5.1,5.9],[235,21,11.5,4.8,4.9],[238,19,11.5,3,2.1],[238.5,19,11.5,1,.5]])
     top=clip(arm,c+[.38,0,0],[1,0,.12])
     arm=clip(arm,[0,0,222.74],[0,0,-1])+top+ball(c,5.5)
-    arm=cup(arm,a,4.1,1,-1)-bore([a,[21.3,11.4,209],[23.45,11.5,223],[22.7,11.5,229],c,[10,9.14,231]])
+    arm=cup(arm,a,4.1,1,-1)-bore([a,[23.4,11.4,209],[23.45,11.5,223],[22.7,11.5,229],c,[10,9.14,231]])
     return dict(hand=hand(),forearm=f,thigh=t,shin=sh,knee=link(k,l,5.1,1),elbow=link(a,b,4.1,-1),upper_arm=arm)
 if __name__=='__main__':
     for k,s in limbs().items():
