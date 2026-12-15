@@ -82,7 +82,10 @@ def hand():
     m.fix_normals()
     pin=c+[3.6,-1.55,-4.45];y=A([0,1,0])
     h=clip(solid(m)+bore([c,pin],3.18),c-[0,0,.38],[0,0,-1])+ball(c,2.9)
-    return h-bore([c+[-2.83,1.33,5],c,pin])-rod(pin-9*y,pin+9*y,.77)
+    h=h-bore([c,pin])-rod(pin-9*y,pin+9*y,.77)
+    for x in range(-22,23,4):
+        h-=bore([c,[33,6.3,171]],1.57).translate(-c).rotate([x,0,0]).translate(c)
+    return h
 def link(a,b,r,sign):
     # Swept mouths face the flexion side. Each pivot contributes 60 degrees.
     # Full cheeks on the visible side, flattened tendon side for flexion.
@@ -114,6 +117,7 @@ def limbs():
     f=loft([[165,36.4,4.7,5.08,5.08],[168,35.4,5.2,4.9,4.9],[171,33.4,6,4.72,4.65],[175,30,8,5.46,5.42],[178,29,8.35,5.3,5.3]])
     f=cup(f+ball(w,5.08),b,4.1,-1,-1)
     f=clip(f,w+[0,0,.15],[0,0,1])-ball(w,3.21)-bore([w,[33,6.3,171],b])
+    for sign in (-1,1):f=clip(f,w,[0,sign*.37,1])
     t=source('right_thigh')+ball(hip,7.5)+bore([k,[12,5,140],hip],2.72)
     t=cup(t,k,5.1,1,1)-bore([k,[12,5,140],hip,[-2,6.7,170]])
     sh=source('right_shin')+ball(ank,6.45)
