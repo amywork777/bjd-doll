@@ -80,8 +80,8 @@ def hand():
     c=A([36.4,4.7,165])
     m=tm.Trimesh(v@A([x,y,z])+c,f)
     m.fix_normals()
-    pin=c+5*x
-    h=clip(solid(m),c-[0,0,1.12],[0,0,-1])+ball(c,2.9)
+    pin=c+[3.6,-1.55,-4.45];y=A([0,1,0])
+    h=clip(solid(m)+bore([c,pin],3.18),c-[0,0,.38],[0,0,-1])+ball(c,2.9)
     return h-bore([c+[0,0,5],c,pin])-rod(pin-9*y,pin+9*y,.77)
 def link(a,b,r,sign):
     # Swept mouths face the flexion side. Each pivot contributes 60 degrees.
@@ -105,8 +105,8 @@ def limbs():
     f=loft([[165,36.4,4.7,5.08,5.08],[168,35.4,5.2,4.9,4.9],[171,33.4,6,4.72,4.65],[175,30,8,5.46,5.42],[178,29,8.35,5.3,5.3]])
     f=cup(f+ball(w,5.08),b,4.1,-1,-1)
     f=clip(f,w+[0,0,.15],[0,0,1])-ball(w,3.21)-bore([w,[33,6.3,171],b])
-    t=source('right_thigh')
-    t=cup(t,k,5.1,1,1)-bore([k,[12,5,140],hip,hip+[0,0,10]])
+    t=source('right_thigh')+ball(hip,7.5)+bore([k,[12,5,140],hip],2.72)
+    t=cup(t,k,5.1,1,1)-bore([k,[12,5,140],hip,[-2,6.7,170]])
     sh=source('right_shin')+ball(ank,6.45)
     sh=clip(sh,ank+[0,0,.15],[0,0,1])-ball(ank,4.51)
     sh=cup(sh,l,5.1,-1,1)-bore([ank,[17,4,45],[16,8,77],l])
