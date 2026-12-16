@@ -1,0 +1,51 @@
+{
+  "posed_intersections_mm3": {},
+  "finger_checks": {
+    "left_hand": [
+      {
+        "tip_radius_mm": 0.8521,
+        "min_core_radius_mm": 0.6888
+      },
+      {
+        "tip_radius_mm": 0.8103,
+        "min_core_radius_mm": 0.8103
+      },
+      {
+        "tip_radius_mm": 0.8212,
+        "min_core_radius_mm": 0.8099
+      },
+      {
+        "tip_radius_mm": 0.8119,
+        "min_core_radius_mm": 0.8119
+      },
+      {
+        "tip_radius_mm": 0.7711,
+        "min_core_radius_mm": 0.7711
+      }
+    ],
+    "right_hand": [
+      {
+        "tip_radius_mm": 0.8815,
+        "min_core_radius_mm": 0.8815
+      },
+      {
+        "tip_radius_mm": 0.8218,
+        "min_core_radius_mm": 0.8218
+      },
+      {
+        "tip_radius_mm": 0.801,
+        "min_core_radius_mm": 0.801
+      },
+      {
+        "tip_radius_mm": 0.7818,
+        "min_core_radius_mm": 0.7818
+      },
+      {
+        "tip_radius_mm": 0.7517,
+        "min_core_radius_mm": 0.7517
+      }
+    ]
+  },
+  "render_mask_iou": 0.9991746905089408,
+  "render_photo_iou": 0.9428630626035955
+}

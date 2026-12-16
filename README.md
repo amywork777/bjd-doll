@@ -1,5 +1,13 @@
 # 300 mm ball-jointed doll
 
+## v4 · Limbs, hands and feet
+
+[Download the 20 STLs](out/v4/doll-v4-stls.zip) · [3D preview](out/v4/doll.glb) · [Body](out/renders/compare4_body.png) · [Hands](out/renders/compare4_hands.png) · [Feet](out/renders/compare4_feet.png) · [Measurements and fit report](V4.md)
+
+All 12 visible limb segments improved against the reference. Whole-body silhouette IoU rose from 0.908 to 0.943. The right upper arm and wrist rims remain visibly different. Use the v4 parts together. Physical fit remains untested.
+
+[![Reference, v4 hand render and 50% overlay](out/renders/compare4_hands.png)](out/renders/compare4_hands.png)
+
 ## v3 · TripoSG image-to-3D prototype
 
 [Print set](out/v3/doll-v3-stls.zip) · [3D preview](out/v3/doll.glb) · [Body comparison](out/renders/compare3_body.png) · [Measurements and rebuild guide](V3.md)

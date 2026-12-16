@@ -1,0 +1,189 @@
+{
+  "chest": {
+    "code": 0,
+    "sha256": "a73507a63003756006ae2e7898a66ae3ca53a797a21b4c6346958a4e0c23b90f",
+    "summary": "OK out/v4/chest.stl: 3 warning(s); printing sla: 12346 mm3, 1 body(ies); overhangs under 19 deg 25.23 mm2; walls min 1.034, p05 1.568, median 6.435 mm; support ~426 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: printing.overhang_angle, 3 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "head": {
+    "code": 0,
+    "sha256": "f697112b352e5df118f2f555df1136f9591029331e7044ebd09154b915a944ca",
+    "summary": "OK out/v4/head.stl: 5 warning(s); printing sla: 17948.3 mm3, 1 body(ies); overhangs under 19 deg 96.56 mm2; walls min 0.842, p05 3.21, median 6.143 mm; support ~1996.5 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 4 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "headcap": {
+    "code": 0,
+    "sha256": "a776a13bd8c9e0ca04adef28845b5c24a7b1bc20d337ad8e825447f736dac672",
+    "summary": "OK out/v4/headcap.stl: 3 warning(s); printing sla: 4506.6 mm3, 1 body(ies); overhangs under 19 deg 40.94 mm2; walls min 1.131, p05 2.029, median 5.533 mm; support ~470.5 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 2 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "left_elbow": {
+    "code": 0,
+    "sha256": "a915cbedaf482f75b1d174d66485cfb185de34d788e3f31f134ac800edeb89aa",
+    "summary": "OK out/v4/left_elbow.stl: 5 warning(s); printing sla: 345.7 mm3, 1 body(ies); overhangs under 19 deg 18.84 mm2; walls min 0.635, p05 0.967, median 2.831 mm; support ~50.5 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at -21.1626, 3.0037, 195.52: down-facing surface angle from horizontal 0 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.cantilever_length at -21.1626, 3.0037, 195.52: unsupported overhang reach 1.602 mm is over the 1 mm recommended maximum Hint: support it or shorten it to 1 mm. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 2 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "left_forearm": {
+    "code": 0,
+    "sha256": "e8e9486ee1f01ae23061eb8aec8e01d1545c489121190518a597075817002588",
+    "summary": "OK out/v4/left_forearm.stl: 5 warning(s); printing sla: 1558.4 mm3, 1 body(ies); overhangs under 19 deg 0 mm2; walls min 1.487, p05 1.657, median 2.312 mm; support ~0.3 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "left_hand": {
+    "code": 0,
+    "sha256": "39e956430f60938540db5b71e9f373ec67e0ce014802052e4d6f8a4a2860c971",
+    "summary": "OK out/v4/left_hand.stl: 2 warning(s); printing sla: 836.2 mm3, 1 body(ies); overhangs under 19 deg 2.59 mm2; walls min 0.524, p05 1.636, median 2.32 mm; support ~45.2 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at -37.8591, -5.8556, 151.853: down-facing surface angle from horizontal 1.212 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "left_knee": {
+    "code": 0,
+    "sha256": "e8895275f79d170d277a7d2fcea365ccd4857c95e16bf37407a019ab6a671737",
+    "summary": "OK out/v4/left_knee.stl: 3 warning(s); printing sla: 632.3 mm3, 1 body(ies); overhangs under 19 deg 21.88 mm2; walls min 0.762, p05 1.337, median 3.323 mm; support ~74.6 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at -11.6882, -4.0848, 97.57: down-facing surface angle from horizontal 0 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.cantilever_length at -11.6882, -4.0848, 97.57: unsupported overhang reach 1.592 mm is over the 1 mm recommended maximum Hint: support it or shorten it to 1 mm. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "left_shin": {
+    "code": 0,
+    "sha256": "3bb0abcf21f76c390fdb7a50672f714547a893deba55d619e8195f0917037f30",
+    "summary": "OK out/v4/left_shin.stl: 5 warning(s); printing sla: 7771.4 mm3, 1 body(ies); overhangs under 19 deg 0 mm2; walls min 1.666, p05 2.461, median 4.58 mm; support ~0.1 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "left_thigh": {
+    "code": 0,
+    "sha256": "8dd8c8ec1dcd4865b7ffe0487d9ba44e493bf2311f9af835c094fe133f95b0f2",
+    "summary": "OK out/v4/left_thigh.stl: 6 warning(s); printing sla: 17657.1 mm3, 1 body(ies); overhangs under 19 deg 3.38 mm2; walls min 1.801, p05 3.316, median 7.95 mm; support ~13.6 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at -12.5307, -0.0225, 174.61: down-facing surface angle from horizontal 1.187 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "left_upper_arm": {
+    "code": 0,
+    "sha256": "585603a5d92fa2ce23a37237538a1e8f43f69d25e0effcb640f04fe864e93fb3",
+    "summary": "OK out/v4/left_upper_arm.stl: 9 warning(s); printing sla: 1927.2 mm3, 1 body(ies); overhangs under 19 deg 7.43 mm2; walls min 0.869, p05 1.886, median 3.08 mm; support ~31.8 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: printing.overhang_angle, 3 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 6 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "pelvis": {
+    "code": 0,
+    "sha256": "b3d841980824c8682d6866171650f7c7ce4212932e06ce590f29a1f77089434b",
+    "summary": "OK out/v4/pelvis.stl: 3 warning(s); printing sla: 12254.6 mm3, 1 body(ies); overhangs under 19 deg 54.27 mm2; walls min 1.809, p05 2.622, median 5.798 mm; support ~667.7 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 2 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "right_elbow": {
+    "code": 0,
+    "sha256": "0da09ffb3c06ea54a5ce3caea82ee070338567f7e3177231ab66feca9ba1080e",
+    "summary": "OK out/v4/right_elbow.stl: 5 warning(s); printing sla: 345.7 mm3, 1 body(ies); overhangs under 19 deg 18.84 mm2; walls min 0.629, p05 0.963, median 2.824 mm; support ~50.4 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at 17.3545, 3.4025, 193.82: down-facing surface angle from horizontal 0 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.cantilever_length at 17.3545, 3.4025, 193.82: unsupported overhang reach 1.602 mm is over the 1 mm recommended maximum Hint: support it or shorten it to 1 mm. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 2 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "right_forearm": {
+    "code": 0,
+    "sha256": "10e159c18a977d8376b7bdc9b322dcea0e3965d48ec8a023dcfcf2539d4cda97",
+    "summary": "OK out/v4/right_forearm.stl: 5 warning(s); printing sla: 1417.1 mm3, 1 body(ies); overhangs under 19 deg 0 mm2; walls min 1.031, p05 1.362, median 2.249 mm; support ~0.3 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "right_hand": {
+    "code": 0,
+    "sha256": "770eca41297fbb1f69bfd9fb34355abea06b994546715a251e17f42c8e0d35eb",
+    "summary": "OK out/v4/right_hand.stl: 5 warning(s); printing sla: 818.1 mm3, 1 body(ies); overhangs under 19 deg 34.19 mm2; walls min 0.561, p05 0.952, median 2.298 mm; support ~226.8 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 4 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "right_knee": {
+    "code": 0,
+    "sha256": "c33caba54dcbc67be998bd338954fec8d8bf1a8e6afa21ca713fe26db6e7aa2b",
+    "summary": "OK out/v4/right_knee.stl: 3 warning(s); printing sla: 632.3 mm3, 1 body(ies); overhangs under 19 deg 21.88 mm2; walls min 0.762, p05 1.334, median 3.324 mm; support ~74.6 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at 11.7882, -4.0848, 100.77: down-facing surface angle from horizontal 0 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.cantilever_length at 11.7882, -4.0848, 100.77: unsupported overhang reach 1.592 mm is over the 1 mm recommended maximum Hint: support it or shorten it to 1 mm. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "right_shin": {
+    "code": 0,
+    "sha256": "ccf3e534a212ad51b69a9771093707ff0061c36b72c1ede33bb2e0fb24f8750f",
+    "summary": "OK out/v4/right_shin.stl: 5 warning(s); printing sla: 6611.1 mm3, 1 body(ies); overhangs under 19 deg 0 mm2; walls min 1.672, p05 2.026, median 4.371 mm; support ~0.5 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "right_thigh": {
+    "code": 0,
+    "sha256": "1fb212927112213d1011e5be8664e29bf2790610d2ada18667ca46173b49a1c6",
+    "summary": "OK out/v4/right_thigh.stl: 6 warning(s); printing sla: 16102.8 mm3, 1 body(ies); overhangs under 19 deg 3.42 mm2; walls min 1.8, p05 3.138, median 7.747 mm; support ~13.3 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle at 12.5301, 0.0276, 174.61: down-facing surface angle from horizontal 0.9819 deg is under the 19 deg recommended minimum Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "right_upper_arm": {
+    "code": 0,
+    "sha256": "efc0eb548d10c654cdcdd5ca5b5e7f88d451891997b647f1a8871676326962b7",
+    "summary": "OK out/v4/right_upper_arm.stl: 7 warning(s); printing sla: 1483.3 mm3, 1 body(ies); overhangs under 19 deg 7.43 mm2; walls min 0.726, p05 1.229, median 2.487 mm; support ~32.6 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: printing.overhang_angle, 3 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing.",
+      "warning: printing.knife_edge, 4 place(s). Hint: blunt it -- a flat or round at least 1 mm across -- or open its angle to 45 deg or more. Source: cad, its own figure: no published guide states one."
+    ]
+  },
+  "left_foot": {
+    "code": 0,
+    "sha256": "80835b927ce2b94ee6ac4710068a7f254a7e0063609a2207656d0523d2880e0f",
+    "summary": "OK out/v4/left_foot.stl: 3 warning(s); printing sla: 3849.2 mm3, 1 body(ies); overhangs under 19 deg 62.81 mm2; walls min 0.636, p05 2.658, median 11.305 mm; support ~53.5 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 2 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  },
+  "right_foot": {
+    "code": 0,
+    "sha256": "9a6fbe639ab838ba77baacab4595a2b35e30055eb1698732b1b428a51ba4ab16",
+    "summary": "OK out/v4/right_foot.stl: 5 warning(s); printing sla: 3531.1 mm3, 1 body(ies); overhangs under 19 deg 36.93 mm2; walls min 0.664, p05 2.275, median 10.247 mm; support ~127.4 mm3; not judged on a mesh: holes over 3 mm as holes (their crowns are judged as overhangs), pins' own minima (a pin is judged as a wall), embossed and engraved details (check the STEP or the model for them)",
+    "findings": [
+      "warning: no_bed_contact at bed: nothing flat rests on the plate: the part stands on an edge or a point Hint: add a flat face to stand on, or turn the part",
+      "warning: printing.overhang_angle, 4 place(s). Hint: support it, chamfer it to at least 19 deg from horizontal, or turn the part. Source: Protolabs Network (Hubs), How to design parts for SLA 3D printing."
+    ]
+  }
+}
