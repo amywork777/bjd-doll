@@ -1,5 +1,13 @@
 # 300 mm ball-jointed doll
 
+## v3 · TripoSG image-to-3D prototype
+
+[Print set](out/v3/doll-v3-stls.zip) · [3D preview](out/v3/doll.glb) · [Body comparison](out/renders/compare3_body.png) · [Measurements and rebuild guide](V3.md)
+
+The assembled prototype scores 0.908 silhouette IoU against the photograph, short of the 0.95 goal. The head crop scores 0.974. Use the 20 v3 STLs together. Physical fit remains untested.
+
+[![Photograph, v3 STL render and 50% overlay](out/renders/compare3_face.png)](out/renders/compare3_face.png)
+
 ## v2 · Photo-based resin prototype
 
 [Print files](out/v2/doll-v2-stls.zip) · [3D preview](out/v2/doll.glb) · [Face comparison](out/renders/compare_face.png) · [Fit results and rebuild instructions](V2.md)

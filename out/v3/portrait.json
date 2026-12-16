@@ -1,0 +1,27 @@
+{
+  "model": "VAST-AI/TripoSG",
+  "seed": 311,
+  "resolution": 256,
+  "sha256": "256801bc0071a0fe0c520631539b997d07af43ca8d98927c4fb07b58560951ef",
+  "pose": [
+    2.0,
+    0.0,
+    1.5,
+    0.9825,
+    1.0125,
+    0.7,
+    -1.1
+  ],
+  "face_iou": 0.960200041675349,
+  "edge_px": {
+    "near upper lid": 1.067,
+    "near lower lid": 0.75,
+    "far eye": 1.4,
+    "nose": 0.25,
+    "lips": 0.5,
+    "ear": 0.833,
+    "cheek": 0.25,
+    "jaw": 0.429
+  },
+  "mean_px": 0.6848749999999999
+}

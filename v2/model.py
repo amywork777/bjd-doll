@@ -262,7 +262,12 @@ class Clay:
         return solid(m).simplify(0.014)
 
 
-def torso():
+def unchanged(name, blank):
+    """Identity for v2. Later revisions can register a blank before joint cutting."""
+    return blank
+
+
+def torso(wrap=unchanged, save=write):
     c = Clay([-26, -18, 209], [26, 16, 259], 0.215)
     c.trunk(
         [
@@ -285,7 +290,7 @@ def torso():
     c.field -= (
         0.46 * g(z - 233.22 - 0.22 * abs(x), 1.09) * g(abs(x) - 7, 6.6) * g(y + 6, 4.3)
     )
-    chest = c.finish()
+    chest = wrap("chest", c.finish())
     print("chest", chest.status())
     a = Clay([-24, -18, 161], [24, 19, 217], 0.215)
     a.trunk(
@@ -307,7 +312,7 @@ def torso():
     a.field += 0.46 * g(x, 0.67) * g(y + 9, 2.7) * g(z - 190, 0.97) + 0.46 * g(
         x, 1.1
     ) * g(y - 9, 4) * g(z - 191, 14)
-    pelvis = a.finish()
+    pelvis = wrap("pelvis", a.finish())
     for sign in (-1, 1):
         b = shoulder * [sign, 1, 1]
         hp = hip * [sign, 1, 1]
@@ -326,8 +331,8 @@ def torso():
     chest -= bore([waist, junction, neck, neck + Z * 6], 2.33)
     pelvis = clip(pelvis, waist - 0.16 * Z, -Z) + ball(waist, 6.55, 96)
     pelvis -= bore([fork, waist, waist + Z * 9], 2.53)
-    write("pelvis", pelvis)
-    write("chest", chest)
+    save("pelvis", pelvis)
+    save("chest", chest)
 
 
 roll = -21.0
@@ -394,7 +399,7 @@ def endcup(s, c, r):
     return s - ball(c, r + 0.31, 96)
 
 
-def arms():
+def arms(wrap=unchanged, emit=pair):
     a, b = elbow + 3.6 * Z, elbow - 3.6 * Z
     upper = rings(
         [
@@ -410,6 +415,7 @@ def arms():
             [238, 17.27, 1, 0.42, 0.51],
         ]
     )
+    upper = wrap("upper_arm", upper)
     for angle in (-15, 0, 15, 30, 45):
         rotation = tm.transformations.rotation_matrix(np.radians(angle), X)[:3, :3]
         upper = clip(upper, shoulder + 0.18 * X, rotation @ (X - 0.026 * Y - 0.316 * Z))
@@ -433,18 +439,19 @@ def arms():
             [195, 24.6, 1, 5.13, 5.13],
         ]
     )
+    lower = wrap("forearm", lower)
     lower = endcup(
         spin(cup(spin(lower, b, -roll), b, 3, -1, -1), b, roll), wrist, 2.62
     ) - bore([wrist, fore_line, fore_port, b], 1.62)
-    pair("upper_arm", upper.simplify(0.003))
-    pair("forearm", lower)
-    pair(
+    emit("upper_arm", upper.simplify(0.003))
+    emit("forearm", lower)
+    emit(
         "elbow",
         spin(link(elbow, 3.6, 3, -1, local(arm_port), local(fore_port)), elbow, roll),
     )
 
 
-def legs():
+def legs(wrap=unchanged, emit=pair):
     a, b = knee + 4.4 * Z, knee - 4.4 * Z
     upper = rings(
         [
@@ -461,6 +468,7 @@ def legs():
             [181, 10.9, 0, 6.5, 6.55],
         ]
     )
+    upper = wrap("thigh", upper)
     # Sweep the pelvic opening in thigh coordinates. Keep the spherical
     # surface intact, trimming only the shaft behind the ball.
     for angle in (-15, 0, 12, 24, 36, 43):
@@ -486,12 +494,13 @@ def legs():
             [101, 15, -1, 5.8, 5.84],
         ]
     )
+    lower = wrap("shin", lower)
     lower = endcup(cup(lower, b, 3.64, -1, 1), ankle, 2.9) - bore(
         [ankle, shin_line, shin_port, b], 1.62
     )
-    pair("thigh", upper.simplify(0.003))
-    pair("shin", lower)
-    pair("knee", link(knee, 4.4, 3.64, 1, thigh_port, shin_port))
+    emit("thigh", upper.simplify(0.003))
+    emit("shin", lower)
+    emit("knee", link(knee, 4.4, 3.64, 1, thigh_port, shin_port))
 
 
 # Bias the port toward the back of the cup to keep the elastic inside
@@ -530,15 +539,19 @@ hand_pin = wrist + tm.transformations.rotation_matrix(np.radians(-12), Y)[:3, :3
 foot_pin = ankle + [0, -1.6, -9]
 
 
-def extremity(m, c, r, p, f):
+def extremity(m, c, r, p, f, pin_axis=X):
     stub = bore([c, p], r + 0.64)
     base = clip(m + stub, c - 0.19 * Z, -Z)
     for side in [-1, 1]:
         base = clip(base, c - 0.19 * Z, -Z + side * 0.025 * Y)
-    return (base + ball(c, r, 96)) - tendon(c, f, p) - rod(p - 11 * X, p + 11 * X, 0.78)
+    return (
+        (base + ball(c, r, 96))
+        - tendon(c, f, p)
+        - rod(p - 11 * pin_axis, p + 11 * pin_axis, 0.78)
+    )
 
 
-def hands():
+def hands(wrap=unchanged, emit=pair, pin_axis=X):
     # A flattened palm and five tapered, individually flexed rays.
     c = Clay([-11, -7, -25], [19, 7, 3], 0.118)
     digit(
@@ -587,19 +600,20 @@ def hands():
         )
     palm = mesh(c.finish())
     tm.smoothing.filter_laplacian(palm, iterations=4)
-    pair(
+    emit(
         "hand",
         extremity(
-            solid(palm).rotate([0, -12, 0]).translate(wrist),
+            wrap("hand", solid(palm).rotate([0, -12, 0]).translate(wrist)),
             wrist,
             2.62,
             hand_pin,
             fore_line,
+            pin_axis,
         ),
     )
 
 
-def feet():
+def feet(wrap=unchanged, emit=pair):
     c = Clay([-12, -25, -2], [13, 11, 30], 0.157)
     c.ell([0, 0, 21.2], [4.79, 4.84, 7.56], 2.0)
     c.ell([0, 0.85, 14.68], [5.89, 6.8, 7.86], 2.58)
@@ -627,7 +641,7 @@ def feet():
         )
     foot = c.finish().translate(ankle[0] * X)
     foot = foot.translate(-Z * foot.bounding_box()[2])
-    pair("foot", extremity(foot, ankle, 2.9, foot_pin, shin_line))
+    emit("foot", extremity(wrap("foot", foot), ankle, 2.9, foot_pin, shin_line))
 
 
 if __name__ == "__main__":
