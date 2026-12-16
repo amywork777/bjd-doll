@@ -1,5 +1,15 @@
 # 300 mm ball-jointed doll
 
+## v2 · Photo-based resin prototype
+
+[Print files](out/v2/doll-v2-stls.zip) · [3D preview](out/v2/doll.glb) · [Face comparison](out/renders/compare_face.png) · [Fit results and rebuild instructions](V2.md)
+
+[![Photograph and v2 STL assembly](out/renders/compare_body.png)](out/renders/compare_body.png)
+
+Use the 20 parts in `out/v2/` together. The root of `out/` and its `test-first/` folder contain the earlier design.
+
+## v0.1 · First fit revision
+
 A 20-part resin print prototype with double-jointed elbows and knees, separate fingers and a removable headcap. The joints have been checked digitally. Physical fit and string tension still need testing.
 
 [Download the v0.1 STLs](https://github.com/amywork777/bjd-doll/releases/download/v0.1/bjd_v2_stls.zip) · [Read the build report](REPORT.md) · [Start with the knee and wrist](out/test-first/)
