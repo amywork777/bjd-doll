@@ -1,6 +1,25 @@
-# BJD mesh project
+# 300 mm ball-jointed doll
 
-Start with [REPORT.md](REPORT.md). The STLs in out are in assembled coordinates, Z up, millimeters. The front is negative Y. Source files are kept unchanged.
+A 20-part resin print prototype with double-jointed elbows and knees, separate fingers and a removable headcap. The joints have been checked digitally. Physical fit and string tension still need testing.
+
+[Download the v0.1 STLs](https://github.com/amywork777/bjd-doll/releases/download/v0.1/bjd_v2_stls.zip) · [Read the build report](REPORT.md) · [Start with the knee and wrist](out/test-first/)
+
+<p>
+  <img src="out/renders/after_front.png" height="350" alt="Front view">
+  <img src="out/renders/after_side.png" height="350" alt="Side view">
+  <img src="out/renders/after_exploded.png" height="350" alt="Exploded assembly">
+  <img src="out/renders/after_posed.png" height="350" alt="Elbow and knee bend test">
+</p>
+<p>
+  <img src="out/renders/after_face.png" width="28%" alt="Facial sculpt">
+  <img src="out/renders/after_hand.png" width="30%" alt="Hand sculpt">
+  <img src="out/renders/after_cap.png" width="39%" alt="Open head and removable cap">
+</p>
+
+<details>
+<summary>Rebuild and verify</summary>
+
+The STLs in out are in assembled coordinates, Z up, millimeters. The front is negative Y. Source files are kept unchanged.
 
 Rebuild from the project root with Python 3.12 and Blender 5.2.2.
 
@@ -16,3 +35,5 @@ blender -b --factory-startup --python-exit-code 1 -P render.py --
 ```
 
 Validation reads Blender's saved pose transforms. Run the render before validation if poses change. Motion results list intersection volumes in cubic mm. Each revised sweep compares proximal part to link, proximal to distal assembly, then link to distal assembly. Bearing gap triples are minimum, median and maximum over sampled spherical surfaces. Whole-part surface chords can run arbitrarily short at sharp corners. Use the separate radial bearing results for socket walls.
+
+</details>

@@ -4,3 +4,10 @@ __pycache__/
 .DS_Store
 scratch/
 bjd_parts_STL.zip
+
+# Local release packages and build caches
+bjd_v2_stls.zip
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.blend[0-9]*
